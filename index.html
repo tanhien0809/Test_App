@@ -81,8 +81,14 @@ function header() {
 async function boot() {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) { me = null; header(); return viewAuth(); }
-  const { data, error } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
-  if (error || !data) { app.innerHTML = '<p class="err">Không tải được hồ sơ. Hãy kiểm tra schema.sql đã chạy chưa.</p>'; return; }
+  const { data, error } = await sb.from('profiles').select('*').eq('id', session.user.id).maybeSingle();
+  if (error || !data) {
+    const why = error ? 'Lỗi từ máy chủ: ' + esc(error.message) + '. Hãy kiểm tra config.js và schema.sql.'
+      : 'Tài khoản này chưa có hồ sơ (thường do được tạo trước khi chạy schema.sql). Hãy chạy lệnh bổ sung hồ sơ trong README.';
+    app.innerHTML = '<div class="card narrow"><p class="err">Không tải được hồ sơ.</p><p>' + why + '</p><div class="actions"><button id="lo">Đăng xuất</button></div></div>';
+    $('lo').onclick = async () => { await sb.auth.signOut(); boot(); };
+    return;
+  }
   me = data; header();
   me.role === 'teacher' ? viewTeacher() : viewStudent();
 }
