@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thi trắc nghiệm</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#f4f6fa;--surface:#fff;--ink:#1b2233;--muted:#5d6678;--line:#d5dae5;--pen:#2446c9;--pen-soft:#e4eaff;--ok:#157a47;--ok-soft:#dff4e8;--bad:#b3261e;--bad-soft:#fde5e3;--mark:#ffd84d;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#12151d;--surface:#1b202c;--ink:#e8ecf5;--muted:#9aa3b6;--line:#303749;--pen:#8aa4ff;--pen-soft:#232c52;--ok:#5fd394;--ok-soft:#173526;--bad:#ff8c84;--bad-soft:#3d1c1a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:860px;margin:0 auto;padding:16px}
+.brand{font-weight:800;font-size:20px;letter-spacing:-.01em}
+.brand mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit}
+#who{font-size:14px;display:flex;gap:10px;align-items:center}
+main{max-width:860px;margin:0 auto;padding:0 16px 56px}
+h2{font-size:20px;margin:0 0 12px}
+h3{font-size:17px;margin:0}
+.muted,small{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}
+.narrow{max-width:420px;margin:24px auto}
+label{display:block;font-weight:500;margin-bottom:12px}
+input[type=text],input[type=email],input[type=password],input[type=number],textarea{display:block;width:100%;margin-top:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 12px;font:inherit}
+textarea{min-height:160px;font-size:14px;resize:vertical}
+button{font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;cursor:pointer}
+button.primary{background:var(--pen);border-color:var(--pen);color:#fff}
+@media (prefers-color-scheme:dark){button.primary{color:#101530}}
+button.danger{color:var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
+.err{color:var(--bad);font-weight:500;min-height:1.4em}.ok-msg{color:var(--ok);font-weight:500}
+.tabs{display:flex;gap:8px;margin-top:8px}
+.tabs button.on{background:var(--pen-soft);border-color:var(--pen);color:var(--pen)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--muted)}
+.tag.on{background:var(--ok-soft);color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:10px 0;gap:10px}
+.timer{font-weight:800;font-variant-numeric:tabular-nums;background:var(--pen-soft);color:var(--pen);padding:6px 14px;border-radius:99px}
+.timer.low{background:var(--bad-soft);color:var(--bad)}
+.q{font-size:18px;font-weight:700;line-height:1.4;margin:0 0 12px}
+.opt{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;font-weight:400;margin-top:0}
+.opt:hover{border-color:var(--pen)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt:focus-within{outline:3px solid var(--pen);outline-offset:2px}
+.bub{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font-weight:700;font-size:14px;color:var(--muted)}
+.opt.sel{border-color:var(--pen);background:var(--pen-soft)}
+.opt.sel .bub{background:var(--pen);border-color:var(--pen);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}.opt.ok .bub{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}.opt.bad .bub{background:var(--bad);border-color:var(--bad);color:#fff}
+.score{font-size:60px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.note{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="brand">Thi <mark>trắc nghiệm</mark></div><div id="who"></div></header>
+<main id="app"><p class="muted">Đang tải…</p></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const sb = supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+const app = document.getElementById('app');
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = s => String(Math.floor(s / 60)).padStart(2,'0') + ':' + String(s % 60).padStart(2,'0');
+const dt = d => new Date(d).toLocaleString('vi-VN');
+let me = null, tick = null;
+
+function header() {
+  $('who').innerHTML = me ? esc(me.full_name || 'Người dùng') + ' <small>(' + (me.role === 'teacher' ? 'Giáo viên' : 'Học sinh') + ')</small> <button id="out">Đăng xuất</button>' : '';
+  if (me) $('out').onclick = async () => { clearInterval(tick); await sb.auth.signOut(); me = null; header(); viewAuth(); };
+}
+
+async function boot() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { me = null; header(); return viewAuth(); }
+  const { data, error } = await sb.from('profiles').select('*').eq('id', session.user.id).single();
+  if (error || !data) { app.innerHTML = '<p class="err">Không tải được hồ sơ. Hãy kiểm tra schema.sql đã chạy chưa.</p>'; return; }
+  me = data; header();
+  me.role === 'teacher' ? viewTeacher() : viewStudent();
+}
+
+/* ---------- Đăng nhập / đăng ký ---------- */
+function viewAuth(mode = 'login') {
+  const su = mode === 'signup';
+  app.innerHTML = `<div class="card narrow"><h2>${su ? 'Tạo tài khoản học sinh' : 'Đăng nhập'}</h2>
+    ${su ? '<label>Họ và tên<input type="text" id="fn" autocomplete="name"></label>' : ''}
+    <label>Email<input type="email" id="em" autocomplete="username"></label>
+    <label>Mật khẩu<input type="password" id="pw" autocomplete="${su ? 'new-password' : 'current-password'}"></label>
+    <div id="msg" class="err" role="alert"></div>
+    <div class="actions"><button class="primary" id="go">${su ? 'Tạo tài khoản' : 'Đăng nhập'}</button>
+    <button id="sw">${su ? 'Đã có tài khoản' : 'Tạo tài khoản mới'}</button></div></div>`;
+  $('sw').onclick = () => viewAuth(su ? 'login' : 'signup');
+  $('go').onclick = async () => {
+    const email = $('em').value.trim(), password = $('pw').value, msg = $('msg');
+    msg.className = 'err'; msg.textContent = '';
+    if (!email || password.length < 6) { msg.textContent = 'Nhập email và mật khẩu (tối thiểu 6 ký tự).'; return; }
+    $('go').disabled = true;
+    if (su) {
+      const full_name = $('fn').value.trim();
+      if (!full_name) { msg.textContent = 'Nhập họ và tên.'; $('go').disabled = false; return; }
+      const { data, error } = await sb.auth.signUp({ email, password, options: { data: { full_name } } });
+      if (error) { msg.textContent = 'Không tạo được tài khoản: ' + error.message; $('go').disabled = false; return; }
+      if (data.session) return boot();
+      msg.className = 'ok-msg'; msg.textContent = 'Đã tạo tài khoản. Hãy kiểm tra email để xác nhận, rồi đăng nhập.'; $('go').disabled = false;
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) { msg.textContent = 'Email hoặc mật khẩu không đúng.'; $('go').disabled = false; return; }
+      boot();
+    }
+  };
+}
+
+/* ---------- Học sinh ---------- */
+async function viewStudent() {
+  app.innerHTML = '<p class="muted">Đang tải…</p>';
+  const [e, a] = await Promise.all([
+    sb.from('exams').select('id,title,subject,duration_min').eq('published', true).order('created_at', { ascending: false }),
+    sb.from('attempts').select('exam_id,score,total,submitted_at').eq('student_id', me.id).order('submitted_at', { ascending: false })
+  ]);
+  const exams = e.data || [], att = a.data || [];
+  app.innerHTML = '<h2 style="margin-top:8px">Đề thi dành cho bạn</h2>' + (exams.length ? exams.map(x => {
+    const mine = att.filter(t => t.exam_id === x.id);
+    const best = mine.length ? Math.max(...mine.map(t => t.score)) + '/' + mine[0].total : null;
+    return `<div class="card item"><div><h3>${esc(x.title)}</h3><small>${esc(x.subject || 'Chung')} · ${x.duration_min ? x.duration_min + ' phút' : 'Không giới hạn thời gian'}${best ? ' · Điểm cao nhất: ' + best + ' (' + mine.length + ' lần làm)' : ''}</small></div>
+      <button class="primary" data-id="${x.id}">${mine.length ? 'Làm lại' : 'Làm bài'}</button></div>`;
+  }).join('') : '<div class="card muted">Chưa có đề thi nào được đăng. Hãy quay lại sau.</div>');
+  app.querySelectorAll('button[data-id]').forEach(b => b.onclick = () => startExam(exams.find(x => x.id === b.dataset.id)));
+}
+
+async function startExam(ex) {
+  const { data: qs, error } = await sb.rpc('get_exam_questions', { p_exam: ex.id });
+  if (error || !qs || !qs.length) { alert('Không tải được đề thi này.'); return; }
+  const ans = {}; let sent = false;
+  app.innerHTML = `<div class="top"><strong id="cnt"></strong><span class="timer" id="tm">${ex.duration_min ? fmt(ex.duration_min * 60) : 'Không giới hạn'}</span></div>
+    <h2>${esc(ex.title)}</h2>` + qs.map((q, i) => `<div class="card"><p class="q">Câu ${i + 1}. ${esc(q.content)}</p>` +
+      q.options.map((o, j) => `<label class="opt"><input type="radio" name="q${i}" data-q="${q.id}" value="${j}"><span class="bub">${String.fromCharCode(65 + j)}</span><span>${esc(o)}</span></label>`).join('') + '</div>').join('') +
+    '<div class="actions"><button class="primary" id="sub">Nộp bài</button></div>';
+  const count = () => $('cnt').textContent = 'Đã trả lời ' + Object.keys(ans).length + '/' + qs.length;
+  count();
+  app.querySelectorAll('input[type=radio]').forEach(r => r.onchange = () => {
+    ans[r.dataset.q] = +r.value; count();
+    document.querySelectorAll('input[name="' + r.name + '"]').forEach(x => x.closest('.opt').classList.toggle('sel', x.checked));
+  });
+  const submit = async () => {
+    if (sent) return; sent = true; clearInterval(tick); $('sub').disabled = true;
+    const { data, error } = await sb.rpc('submit_attempt', { p_exam: ex.id, p_answers: ans });
+    if (error) { sent = false; $('sub').disabled = false; alert('Nộp bài thất bại: ' + error.message); return; }
+    viewResult(ex, data);
+  };
+  $('sub').onclick = () => {
+    const blank = qs.length - Object.keys(ans).length;
+    if (!blank || confirm('Còn ' + blank + ' câu chưa trả lời. Vẫn nộp bài?')) submit();
+  };
+  clearInterval(tick);
+  if (ex.duration_min) {
+    let left = ex.duration_min * 60;
+    tick = setInterval(() => { left--; $('tm').textContent = fmt(left); $('tm').classList.toggle('low', left <= 60); if (left <= 0) submit(); }, 1000);
+  }
+  window.scrollTo(0, 0);
+}
+
+function viewResult(ex, r) {
+  const pct = r.total ? Math.round(r.score / r.total * 100) : 0;
+  app.innerHTML = `<div class="card"><p class="muted">${esc(ex.title)}</p><div class="score">${r.score}/${r.total}</div><p>Tỉ lệ đúng: <strong>${pct}%</strong></p>
+    <div class="actions"><button class="primary" id="back">Về danh sách đề</button></div></div>` +
+    r.review.map((q, i) => {
+      const ok = q.chosen === q.correct;
+      return `<div class="card"><strong style="color:var(${ok ? '--ok' : '--bad'})">Câu ${i + 1}: ${q.chosen == null ? 'chưa trả lời' : ok ? 'đúng' : 'sai'}</strong><p class="q">${esc(q.content)}</p>` +
+        q.options.map((o, j) => `<div class="opt ${j === q.correct ? 'ok' : j === q.chosen ? 'bad' : ''}" style="cursor:default"><span class="bub">${String.fromCharCode(65 + j)}</span><span>${esc(o)}</span></div>`).join('') +
+        (q.explanation ? `<p class="note">Giải thích: ${esc(q.explanation)}</p>` : '') + '</div>';
+    }).join('');
+  $('back').onclick = viewStudent; window.scrollTo(0, 0);
+}
+
+/* ---------- Giáo viên ---------- */
+function parse(text) {
+  const out = [];
+  for (const blk of text.replace(/\r/g, '').split(/\n\s*\n/)) {
+    const lines = blk.split('\n').map(s => s.trim()).filter(Boolean);
+    if (!lines.length) continue;
+    const q = { text: '', opts: [], ans: -1, exp: '' }, head = [];
+    for (const l of lines) {
+      let m;
+      if ((m = l.match(/^(?:đáp án|dap an|answer)\s*[:：]\s*([A-Za-z])/i))) q.ans = m[1].toUpperCase().charCodeAt(0) - 65;
+      else if ((m = l.match(/^(?:giải thích|giai thich|explanation)\s*[:：]\s*(.+)/i))) q.exp = m[1];
+      else if ((m = l.match(/^([A-Ha-h])\s*[.)]\s*(.+)/))) q.opts.push(m[2]);
+      else if (!q.opts.length) head.push(l);
+    }
+    q.text = head.join(' ');
+    if (!q.text || q.opts.length < 2 || q.ans < 0 || q.ans >= q.opts.length)
+      throw new Error('Câu “' + (q.text || blk.slice(0, 40)) + '” sai định dạng: cần ít nhất 2 đáp án và dòng “Đáp án: X” hợp lệ.');
+    out.push(q);
+  }
+  if (!out.length) throw new Error('Không tìm thấy câu hỏi nào.');
+  return out;
+}
+
+function viewTeacher(tab = 'exams') {
+  app.innerHTML = `<div class="tabs"><button data-t="exams" class="${tab === 'exams' ? 'on' : ''}">Bộ đề</button><button data-t="results" class="${tab === 'results' ? 'on' : ''}">Kết quả học sinh</button></div><div id="box"></div>`;
+  app.querySelectorAll('.tabs button').forEach(b => b.onclick = () => viewTeacher(b.dataset.t));
+  tab === 'exams' ? tExams() : tResults();
+}
+
+async function tExams() {
+  const box = $('box');
+  const { data: ex } = await sb.from('exams').select('id,title,subject,duration_min,published,questions(count)').order('created_at', { ascending: false });
+  box.innerHTML = `<div class="card"><h2>Tạo bộ đề mới</h2>
+    <div class="grid"><label>Tên bộ đề<input type="text" id="t"></label><label>Môn<input type="text" id="s"></label><label>Thời gian (phút, 0 = không giới hạn)<input type="number" id="d" min="0" value="15"></label></div>
+    <label>Câu hỏi (dán vào đây hoặc chọn file .txt)<textarea id="src" placeholder="Thủ đô của Việt Nam là gì?&#10;A. Huế&#10;B. Hà Nội&#10;C. Đà Nẵng&#10;D. Cần Thơ&#10;Đáp án: B&#10;Giải thích: (không bắt buộc)&#10;&#10;(Các câu cách nhau một dòng trống)"></textarea></label>
+    <input type="file" id="file" accept=".txt,text/plain">
+    <div id="msg" class="err" role="alert"></div>
+    <div class="actions"><button class="primary" id="mk">Lưu bộ đề</button></div></div>
+    <h2 style="margin-top:22px">Bộ đề đã tạo</h2>` +
+    ((ex || []).length ? ex.map(x => `<div class="card item"><div><h3>${esc(x.title)}</h3><small>${esc(x.subject || 'Chung')} · ${x.questions[0].count} câu · ${x.duration_min ? x.duration_min + ' phút' : 'không giới hạn'}</small></div>
+      <div class="actions" style="margin:0"><span class="tag ${x.published ? 'on' : ''}">${x.published ? 'Đang mở' : 'Đang ẩn'}</span>
+      <button data-act="pub" data-id="${x.id}" data-p="${x.published}">${x.published ? 'Ẩn đề' : 'Đăng cho học sinh'}</button>
+      <button class="danger" data-act="del" data-id="${x.id}">Xóa</button></div></div>`).join('') : '<div class="card muted">Chưa có bộ đề nào.</div>');
+
+  $('file').onchange = async e => { const f = e.target.files[0]; if (f) $('src').value = await f.text(); };
+  $('mk').onclick = async () => {
+    const msg = $('msg'); msg.className = 'err'; msg.textContent = '';
+    const title = $('t').value.trim();
+    if (!title) { msg.textContent = 'Nhập tên bộ đề.'; return; }
+    let qs; try { qs = parse($('src').value.trim()); } catch (e) { msg.textContent = e.message; return; }
+    $('mk').disabled = true;
+    const { data: e1, error } = await sb.from('exams').insert({ title, subject: $('s').value.trim() || null, duration_min: Math.max(0, parseInt($('d').value) || 0) }).select('id').single();
+    if (error) { msg.textContent = 'Lỗi: ' + error.message; $('mk').disabled = false; return; }
+    const rows = qs.map((q, i) => ({ exam_id: e1.id, position: i + 1, content: q.text, options: q.opts, correct: q.ans, explanation: q.exp || null }));
+    const r = await sb.from('questions').insert(rows);
+    if (r.error) { await sb.from('exams').delete().eq('id', e1.id); msg.textContent = 'Lỗi: ' + r.error.message; $('mk').disabled = false; return; }
+    tExams();
+  };
+  box.onclick = async e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    if (b.dataset.act === 'pub') await sb.from('exams').update({ published: b.dataset.p !== 'true' }).eq('id', b.dataset.id);
+    if (b.dataset.act === 'del') { if (!confirm('Xóa bộ đề này cùng toàn bộ kết quả liên quan?')) return; await sb.from('exams').delete().eq('id', b.dataset.id); }
+    tExams();
+  };
+}
+
+async function tResults() {
+  const box = $('box');
+  const { data, error } = await sb.from('attempts').select('score,total,submitted_at,profiles(full_name),exams(title)').order('submitted_at', { ascending: false }).limit(500);
+  if (error) { box.innerHTML = '<p class="err">' + esc(error.message) + '</p>'; return; }
+  box.innerHTML = `<div class="card"><div class="item"><h2 style="margin:0">Kết quả (500 lần nộp gần nhất)</h2><button id="csv">Tải CSV</button></div>
+    <div class="scroll"><table><thead><tr><th>Học sinh</th><th>Bộ đề</th><th>Điểm</th><th>Thời gian nộp</th></tr></thead><tbody>` +
+    (data.length ? data.map(r => `<tr><td>${esc(r.profiles?.full_name)}</td><td>${esc(r.exams?.title)}</td><td>${r.score}/${r.total}</td><td>${dt(r.submitted_at)}</td></tr>`).join('') : '<tr><td colspan="4" class="muted">Chưa có bài nộp.</td></tr>') + '</tbody></table></div></div>';
+  $('csv').onclick = () => {
+    const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const lines = [['Học sinh', 'Bộ đề', 'Điểm', 'Tổng câu', 'Thời gian nộp'].map(q).join(',')]
+      .concat(data.map(r => [r.profiles?.full_name, r.exams?.title, r.score, r.total, dt(r.submitted_at)].map(q).join(',')));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.join('\n')], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'ket-qua.csv'; a.click();
+  };
+}
+
+boot();
+</script>
+</body>
+</html>
